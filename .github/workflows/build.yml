@@ -9,13 +9,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
+      - name: Ambil kode repo (tanpa git)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/tarball/main" \
+            -o src.tar.gz
+          tar -xzf src.tar.gz --strip-components=1
+          ls -la
 
       - name: Ekstrak proyek
-        run: unzip -q GlassMusic.zip
+        run: unzip -q ZenMusic.zip
 
       - uses: actions/setup-java@v4
         with:
@@ -27,10 +34,10 @@ jobs:
           gradle-version: 8.9
 
       - name: Build debug APK
-        working-directory: GlassMusic
+        working-directory: ZenMusic
         run: gradle assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
-          name: GlassMusic-apk
-          path: GlassMusic/app/build/outputs/apk/debug/*.apk
+          name: ZenMusic-apk
+          path: ZenMusic/app/build/outputs/apk/debug/*.apk
