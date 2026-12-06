@@ -10,6 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Ekstrak proyek
         run: unzip -q GlassMusic.zip
@@ -29,5 +32,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ZenMusic-apk
-          path: ZenMusic/app/build/outputs/apk/debug/*.apk
+          name: GlassMusic-apk
+          path: GlassMusic/app/build/outputs/apk/debug/*.apk
